@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: bronze
+    database: lemo_dw
+    schema: bronze
+    tables:
+      - name: raw_sinvoice_nador
+        description: "En-tetes factures Nador brutes (128K lignes)"
+      - name: raw_lines_nador
+        description: "Lignes factures Nador brutes (243K lignes)"
+      - name: raw_clients_nador
+        description: "Clients Nador avec GPS et segmentation"
+      - name: raw_product
+        description: "Catalogue produits LEMO (629 SKUs)"
+      - name: raw_role
+        description: "Roles/tournees/vendeurs"
+      - name: raw_person
+        description: "Personnes (commerciaux, livreurs)"
+      - name: raw_branch
+        description: "Agences/depots"

@@ -1,0 +1,27 @@
+version: 2
+
+seeds:
+  - name: product_mapping
+    description: "Référentiel produit validé : marque, famille, format, contenance. Généré depuis 06_product.csv + volume réel des lignes."
+    columns:
+      - name: product_code
+        description: "Clé primaire — code produit LEMO (ex: 143.P4)"
+        tests:
+          - unique
+          - not_null
+      - name: marque
+        description: "Marque commerciale corrigée"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["Sidi Ali", "Oulmès", "Ain Atlas", "Bahia", "Vitalya", "Orangina", "Banga", "Glass", "Autre"]
+      - name: famille_produit
+        description: "Catégorie produit"
+        tests:
+          - not_null
+      - name: type_emballage
+        description: "Type d'emballage (Bouteille, Pack, Bac, Caisse Consignée, Rack Canettes, Canette, Bombonne, Unité Diverse)"
+      - name: contenance_cl
+        description: "Contenance unitaire en centilitres (NULL si non déterminable)"
+      - name: est_actif
+        description: "TRUE si le prix catalogue est valide (non-sentinelle)"

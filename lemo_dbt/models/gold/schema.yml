@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: fact_ventes
+    description: "Table de faits — 1 ligne = 1 produit sur 1 facture. Utiliser montant_signe/quantite_signee pour les KPI (retours négatifs)."
+    columns:
+      - name: vente_key
+        tests: [unique, not_null]
+      - name: date_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_key
+      - name: sinvoice_code
+        tests: [not_null]
+      - name: quantite
+        tests: [not_null]
+      - name: montant_ligne
+        tests: [not_null]
+      - name: montant_signe
+        tests: [not_null]
+      - name: marque
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["Sidi Ali", "Oulmès", "Ain Atlas", "Bahia", "Vitalya", "Orangina", "Banga", "Glass", "Autre"]
+      - name: type_facture
+        tests:
+          - accepted_values:
+              values: [10, 40]
+      - name: signe_transaction
+        tests:
+          - accepted_values:
+              values: [1, -1]
+
+  - name: dim_client
+    description: "Clients Nador — recence_jours/nb_factures/ca_total recalculés dynamiquement depuis stg_invoices (pas le CSV figé)."
+    columns:
+      - name: client_key
+        tests: [unique, not_null]
+      - name: partner_code
+        tests: [unique, not_null]
+      - name: recence_jours
+        tests: [not_null]
+
+  - name: dim_product
+    description: "Produits avec marque/famille/format depuis le seed product_mapping (validé sur 629 SKUs, 0% en Autre sur le volume)."
+    columns:
+      - name: product_key
+        tests: [unique, not_null]
+      - name: product_code
+        tests: [unique, not_null]
+      - name: marque
+        tests:
+          - accepted_values:
+              values: ["Sidi Ali", "Oulmès", "Ain Atlas", "Bahia", "Vitalya", "Orangina", "Banga", "Glass", "Autre"]
+
+  - name: dim_role
+    description: "Vendeurs et tournées Nador (branch=31, 66 rôles)"
+    columns:
+      - name: role_key
+        tests: [unique, not_null]
+      - name: role_code
+        tests: [unique, not_null]
+
+  - name: dim_date
+    description: "Calendrier 2024-2026 avec jours fériés Maroc et Ramadan (1096 jours)"
+    columns:
+      - name: date_key
+        tests: [unique, not_null]
+
+  - name: dim_branch
+    description: "Agence Nador (BRANCH_CODE=31)"
+    columns:
+      - name: branch_key
+        tests: [unique, not_null]
